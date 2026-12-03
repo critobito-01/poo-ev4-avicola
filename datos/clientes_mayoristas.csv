@@ -1,0 +1,7 @@
+id,nombre,limite_credito,saldo_pendiente,cajas_prestadas,cuota_max_cajas
+1,Distribuidora Norte,5000000,1000000,10,40
+2,Comercial Sur,2000000,1900000,5,20
+3,Supermercado Central,8000000,2500000,15,60
+4,Almacenes El Sol,3000000,500000,0,30
+5,Error Credito,abc,0,0,10
+6,Error Cajas,10000000,0,0,-5
