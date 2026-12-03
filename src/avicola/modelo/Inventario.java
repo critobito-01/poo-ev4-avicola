@@ -1,19 +1,28 @@
 package avicola.modelo;
 
 import avicola.excepciones.StockCalibreInsuficienteException;
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Administra el stock físico de cajas de huevos clasificadas por calibre.
  */
 public class Inventario {
-
+    private final Map<Calibre, Integer> stock = new EnumMap<>(Calibre.class);
+    
+    public Inventario() {
+        for (Calibre c : Calibre.values()) {
+            stock.put(c, 0);
+        }
+    }
+    
     /**
      * Asigna o actualiza la cantidad de stock para un calibre.
      * @param calibre categoría del producto
      * @param cantidad número de cajas a registrar
      */
     public void establecerStock(Calibre calibre, int cantidad) {
-        // TODO: Implementar en Clase 2
+        stock.put(calibre, cantidad);
     }
 
     /**
@@ -22,8 +31,7 @@ public class Inventario {
      * @return cajas disponibles en stock
      */
     public int getStock(Calibre calibre) {
-        // TODO: Implementar en Clase 2
-        return 0;
+        return stock.getOrDefault(calibre, 0);
     }
 
     /**
@@ -33,7 +41,12 @@ public class Inventario {
      * @throws StockCalibreInsuficienteException si la cantidad pedida supera la disponible
      */
     public void validarStock(Calibre calibre, int cantidadSolicitada) throws StockCalibreInsuficienteException {
-        // TODO: Implementar en Clase 2
+        int disponible = getStock(calibre);
+        if (cantidadSolicitada > disponible) {
+            throw new StockCalibreInsuficienteException(
+                "Stock insuficiente para calibre " + calibre + ". Solicitadas: " + cantidadSolicitada + ", Disponibles: " + disponible
+            );
+        }
     }
 
     /**
@@ -42,6 +55,6 @@ public class Inventario {
      * @param cantidad número de cajas a substraer
      */
     public void descontarStock(Calibre calibre, int cantidad) {
-        // TODO: Implementar en Clase 2
+        stock.put(calibre, getStock(calibre) - cantidad);
     }
 }

@@ -11,7 +11,6 @@ public class VentaDetalle extends Venta {
 
     @Override
     public double calcularTotal() {
-        // TODO: Implementar en Clase 2
-        return 0.0;
+        return cantidadCajas * calibre.getPrecioPorCaja();
     }
 }

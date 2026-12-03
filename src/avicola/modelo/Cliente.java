@@ -41,7 +41,7 @@ public class Cliente {
      * @param monto valor total de la venta a incorporar a la deuda
      */
     public void agregarDeuda(double monto) {
-        // TODO: Implementar en Clase 2
+        this.saldoPendiente += monto;
     }
 
     /**
@@ -49,7 +49,7 @@ public class Cliente {
      * @param cantidad número de envases despachados
      */
     public void agregarCajas(int cantidad) {
-        // TODO: Implementar en Clase 2
+        this.cajasPrestadas += cantidad;
     }
 
     /**
@@ -58,6 +58,9 @@ public class Cliente {
      * @throws IllegalArgumentException si la cantidad es menor o igual a 0 o excede las prestadas
      */
     public void devolverCajas(int cantidad) {
-        // TODO: Implementar en Clase 2
+        if (cantidad <= 0 || cantidad > this.cajasPrestadas) {
+            throw new IllegalArgumentException("Cantidad invalida de cajas a devolver: " + cantidad);
+        }
+        this.cajasPrestadas -= cantidad;
     }
 }

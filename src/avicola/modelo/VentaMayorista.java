@@ -21,23 +21,35 @@ public class VentaMayorista extends Venta {
      * @return porcentaje de descuento en formato decimal (ej: 0.05)
      */
     public double obtenerPorcentajeDescuento() {
-        // TODO: Implementar en Clase 2
+        if (cantidadCajas >= 50) return 0.10;
+        if (cantidadCajas >= 20) return 0.05;
         return 0.0;
     }
 
     @Override
     public double calcularTotal() {
-        // TODO: Implementar en Clase 2
-        return 0.0;
+        double subtotal = cantidadCajas * calibre.getPrecioPorCaja();
+        return subtotal * (1.0 - obtenerPorcentajeDescuento());
     }
 
     @Override
     public void validar(Inventario inventario) throws StockCalibreInsuficienteException, CreditoExcedidoException {
-        // TODO: Implementar en Clase 2
+        super.validar(inventario);
+
+        double total = calcularTotal();
+        if (cliente.getSaldoPendiente() + total > cliente.getLimiteCredito()) {
+            throw new CreditoExcedidoException("Credito excedido para el cliente: " + cliente.getNombre());
+        }
+
+        if (cliente.getCajasPrestadas() + cantidadCajas > cliente.getCuotaMaxCajas()) {
+            throw new CreditoExcedidoException("Cuota maxima de cajas prestadas superada para el cliente: " + cliente.getNombre());
+        }
     }
 
     @Override
     public void confirmar(Inventario inventario) {
-        // TODO: Implementar en Clase 2
+        super.confirmar(inventario);
+        cliente.agregarDeuda(calcularTotal());
+        cliente.agregarCajas(cantidadCajas);
     }
 }

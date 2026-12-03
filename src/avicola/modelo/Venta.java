@@ -36,7 +36,7 @@ public abstract class Venta {
      * @throws CreditoExcedidoException si se violan reglas de crédito o cuota de cajas
      */
     public void validar(Inventario inventario) throws StockCalibreInsuficienteException, CreditoExcedidoException {
-        // TODO: Implementar en Clase 2
+        inventario.validarStock(calibre, cantidadCajas);
     }
 
     /**
@@ -44,6 +44,6 @@ public abstract class Venta {
      * @param inventario estado del inventario a modificar
      */
     public void confirmar(Inventario inventario) {
-        // TODO: Implementar en Clase 2
+        inventario.descontarStock(calibre, cantidadCajas);
     }
 }

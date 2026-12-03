@@ -22,7 +22,8 @@ public class GestorDespacho {
      * @throws CreditoExcedidoException si se supera crédito o cuota de cajas
      */
     public void procesarVenta(Venta venta) throws StockCalibreInsuficienteException, CreditoExcedidoException {
-        // TODO: Implementar en Clase 2
+        venta.validar(inventario);
+        venta.confirmar(inventario);
     }
 
     /**
@@ -31,6 +32,6 @@ public class GestorDespacho {
      * @param cantidadCajas total de unidades devueltas
      */
     public void registrarDevolucion(Cliente cliente, int cantidadCajas) {
-        // TODO: Implementar en Clase 2
+        cliente.devolverCajas(cantidadCajas);
     }
 }
