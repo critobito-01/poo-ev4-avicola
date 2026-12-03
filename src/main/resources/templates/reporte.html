@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Envases - Distribuidora Avícola</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+    <nav class="mb-4">
+        <a href="/" class="btn btn-outline-primary me-2">Listar Stock</a>
+        <a href="/operar" class="btn btn-outline-primary me-2">Operar Despacho</a>
+        <a href="/reporte" class="btn btn-primary fw-bold">Reporte Envases</a>
+    </nav>
+
+    <h2>Reporte Consolidado de Envases y Cartera</h2>
+    
+    <div class="row my-4">
+        <div class="col-md-6">
+            <div class="card bg-warning text-dark p-3">
+                <h5>Total Cajas Plásticas Pendientes</h5>
+                <h2 th:text="${totalCajasPrestadas} + ' cajas'">45 cajas</h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-danger text-white p-3">
+                <h5>Deuda Total Clientes Mayoristas</h5>
+                <h2 th:text="'$' + ${#numbers.formatInteger(totalDeudaMayorista, 0, 'POINT')}">$5.400.000</h2>
+            </div>
+        </div>
+    </div>
+
+    <h4>Detalle por Cliente Mayorista</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Cliente</th>
+                <th>Cajas Pendientes</th>
+                <th>Cuota Máxima</th>
+                <th>Estado Envases</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${clientes}">
+                <td th:text="${c.nombre}">Cliente</td>
+                <td th:text="${c.cajasPrestadas}">10</td>
+                <td th:text="${c.cuotaMaxCajas}">40</td>
+                <td>
+                    <span th:if="${c.cajasPrestadas >= c.cuotaMaxCajas}" class="badge bg-danger">CUOTA LLENA</span>
+                    <span th:if="${c.cajasPrestadas < c.cuotaMaxCajas}" class="badge bg-success">DISPONIBLE</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

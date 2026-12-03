@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario y Clientes - Distribuidora Avícola</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+    <nav class="mb-4">
+        <a href="/" class="btn btn-primary fw-bold me-2">Listar Stock</a>
+        <a href="/operar" class="btn btn-outline-primary me-2">Operar Despacho</a>
+        <a href="/reporte" class="btn btn-outline-primary">Reporte Envases</a>
+    </nav>
+
+    <h2>Estado de Stock en Bodega</h2>
+    <table class="table table-bordered mb-5">
+        <thead class="table-dark">
+            <tr>
+                <th>Calibre</th>
+                <th>Precio por Caja (CLP)</th>
+                <th>Stock Disponible</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="calibre : ${calibres}">
+                <td th:text="${calibre}">PRIMERA</td>
+                <td th:text="'$' + ${#numbers.formatInteger(calibre.precioPorCaja, 0, 'POINT')}">$50.000</td>
+                <td th:text="${inventario.getStock(calibre)}" class="fw-bold">120</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Clientes Mayoristas</h2>
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Límite Crédito</th>
+                <th>Saldo Deudor</th>
+                <th>Cajas Prestadas</th>
+                <th>Cuota Máx Cajas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${clientes}">
+                <td th:text="${c.id}">1</td>
+                <td th:text="${c.nombre}">Cliente</td>
+                <td th:text="'$' + ${#numbers.formatInteger(c.limiteCredito, 0, 'POINT')}"></td>
+                <td th:text="'$' + ${#numbers.formatInteger(c.saldoPendiente, 0, 'POINT')}"></td>
+                <td th:text="${c.cajasPrestadas}"></td>
+                <td th:text="${c.cuotaMaxCajas}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
