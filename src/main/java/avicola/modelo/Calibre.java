@@ -4,9 +4,9 @@ package avicola.modelo;
  * Enum que define las categorías de huevos disponibles y su precio base por caja.
  */
 public enum Calibre {
-    PRIMERA(50000.0),
-    EXTRA(55000.0),
-    SUPER(60000.0);
+    PRIMERA(35000.0),
+    EXTRA(40000.0),
+    SUPER(45000.0);
 
     private final double precioPorCaja;
 
